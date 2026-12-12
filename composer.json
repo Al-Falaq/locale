@@ -1,0 +1,58 @@
+{
+    "name": "al-falaq/locale",
+    "description": "Optional localization package for al-falaq: deterministic label formatter and opt-in intl adapter.",
+    "keywords": ["islam", "locale", "localization", "formatting", "intl", "rtl", "al-falaq"],
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2",
+        "al-falaq/al-falaq": "^0.6.0 || dev-main@dev"
+    },
+    "suggest": {
+        "ext-intl": "For IntlLabelFormatter; FallbackLabelFormatter works without it"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.0",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "AlFalaq\\Locale\\": "src/"
+        },
+        "exclude-from-classmap": [
+            "tests/"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AlFalaq\\Locale\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.2.0"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "scripts": {
+        "lint": "find src tests -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs-fix": "php-cs-fixer fix",
+        "stan": "phpstan analyse --memory-limit=1G",
+        "test": "phpunit",
+        "test-unit": "phpunit --no-coverage",
+        "test-no-intl": "php -n tests/no-intl.php",
+        "ci": [
+            "composer validate --strict --no-check-publish",
+            "@lint",
+            "@cs",
+            "@stan",
+            "@test",
+            "@test-no-intl"
+        ]
+    }
+}
