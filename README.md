@@ -73,6 +73,14 @@ without a core release; each pack must declare its source, an MIT-compatible
 license and a named maintenance owner. A missing locale falls back to the
 documented chain rather than inventing a label.
 
+## Ownership
+
+`al-falaq/locale` and its project-authored seed labels are maintained by the
+**Al-Falaq maintainers**, who are also the seed data/source owner (MIT, same
+license as the package). Additional community packs must name their own
+reviewer/maintainer, source, MIT-compatible license and effective date before
+acceptance; that review belongs to the pack, not to the core library.
+
 ## Development
 
 ```sh

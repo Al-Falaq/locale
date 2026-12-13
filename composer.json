@@ -4,6 +4,12 @@
     "keywords": ["islam", "locale", "localization", "formatting", "intl", "rtl", "al-falaq"],
     "type": "library",
     "license": "MIT",
+    "authors": [
+        {
+            "name": "Al-Falaq maintainers",
+            "homepage": "https://github.com/Al-Falaq"
+        }
+    ],
     "require": {
         "php": ">=8.2",
         "al-falaq/al-falaq": "^0.6.0 || dev-main@dev"
