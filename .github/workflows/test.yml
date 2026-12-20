@@ -6,6 +6,9 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -22,6 +25,15 @@ jobs:
           coverage: none
       - run: composer install --no-progress
       - run: composer validate --strict --no-check-publish
+      - name: Verify seed-pack manifest
+        run: php tools/verify_manifest.php release-manifest.json
+      - name: Verify manifest values match the shipped seed labels
+        run: php tools/check_seed_labels.php release-manifest.json
+      - run: composer audit:deps
+      - name: Generate SBOM
+        run: |
+          php tools/generate_sbom.php sbom.json
+          php -r '$s = json_decode((string) file_get_contents("sbom.json"), true, 512, JSON_THROW_ON_ERROR); if (($s["bomFormat"] ?? null) !== "CycloneDX" || ($s["specVersion"] ?? null) !== "1.5" || !is_array($s["components"] ?? null)) { fwrite(STDERR, "Invalid SBOM\n"); exit(1); } echo "SBOM OK: " . count($s["components"]) . " components\n";'
       - run: composer ci
 
   test:
