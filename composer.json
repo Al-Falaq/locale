@@ -52,13 +52,19 @@
         "test": "phpunit",
         "test-unit": "phpunit --no-coverage",
         "test-no-intl": "php -n tests/no-intl.php",
+        "verify-manifest": "php tools/verify_manifest.php release-manifest.json",
+        "verify-seed-labels": "php tools/check_seed_labels.php release-manifest.json",
+        "sbom": "php tools/generate_sbom.php",
+        "audit:deps": "composer audit --no-interaction",
         "ci": [
             "composer validate --strict --no-check-publish",
             "@lint",
             "@cs",
             "@stan",
             "@test",
-            "@test-no-intl"
+            "@test-no-intl",
+            "@verify-manifest",
+            "@verify-seed-labels"
         ]
     }
 }

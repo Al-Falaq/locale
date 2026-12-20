@@ -68,18 +68,45 @@ The frozen domains are `prayer` (ten markers), `hijri_month` (1–12),
 The `en`/`ar`/`fa` seed labels are project-authored and MIT-licensed, like the
 package itself. No CLDR or ICU data and no third-party translation catalogue is
 copied. The seed pack is deliberately partial: Urdu, Malay, Indonesian, Turkish,
-Bengali and other scripts are community-pack-only. Adding a pack widens coverage
-without a core release; each pack must declare its source, an MIT-compatible
-license and a named maintenance owner. A missing locale falls back to the
-documented chain rather than inventing a label.
+Bengali and other scripts are community-pack-only. A missing locale falls back to
+the documented chain rather than inventing a label.
 
-## Ownership
+A **community pack** is accepted and shipped only when it declares all four of:
+
+1. **Source** — where the label strings came from (URL or named catalogue).
+2. **MIT-compatible licence** — SPDX id or explicit licence text compatible
+   with MIT; an unknown or incompatible licence is rejected.
+3. **Reviewer/maintainer** — a named maintainer accountable for the pack.
+4. **Effective date** — the date the pack's labels became current.
+
+A pack missing **any** one of these fields stays community-only and is **not
+shipped** in this package. Widening coverage does not require a core release, but
+it does require this complete declaration; the review belongs to the pack, not to
+the core library.
+
+## Ownership and attestation
 
 `al-falaq/locale` and its project-authored seed labels are maintained by the
 **Al-Falaq maintainers**, who are also the seed data/source owner (MIT, same
-license as the package). Additional community packs must name their own
-reviewer/maintainer, source, MIT-compatible license and effective date before
-acceptance; that review belongs to the pack, not to the core library.
+license as the package).
+
+`release-manifest.json` attests to the seed pack (`locale.seed.en-ar-fa.v1`,
+revision `1`). Its `values` are the exact lines of the canonical label file
+`src/Internal/SeedLabels.php`; `digest` is `sha256(implode("\n", values))` with
+no trailing newline. The digest is an **integrity** check (the shipped lines have
+not changed), not an authenticity guarantee; authenticity and review ownership
+are the maintainer's responsibility. A corrected seed pack is a new revision
+with `previous_revision` pointing at its predecessor, so historical results stay
+reproducible.
+
+Verify the manifest and its tie to the shipped label source with:
+
+```sh
+php tools/verify_manifest.php release-manifest.json
+php tools/check_seed_labels.php release-manifest.json
+```
+
+Both run offline with plain PHP. CI runs them on every push and pull request.
 
 ## Development
 
@@ -89,6 +116,11 @@ composer ci
 ```
 
 `composer ci` runs lint, PER style check, PHPStan max + strict rules, the
-PHPUnit snapshot/fallback suite and a `php -n` smoke test proving that the
-deterministic formatter works without `intl`. `composer.lock` is not committed
-(this is a library).
+PHPUnit snapshot/fallback suite, the `php -n` smoke test proving that the
+deterministic formatter works without `intl`, and the manifest/seed-source
+verification. `composer.lock` is not committed (this is a library).
+
+Supply-chain ownership stays with this package: CI runs `composer audit` and
+generates a CycloneDX 1.5 SBOM (`composer sbom`) from the installed dependency
+metadata, with no runtime dependency added. The Al-Falaq maintainers own this
+package's audit and SBOM, as they own the seed labels.
