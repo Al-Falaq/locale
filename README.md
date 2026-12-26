@@ -4,7 +4,7 @@
 [![Latest Version](https://img.shields.io/packagist/v/al-falaq/locale.svg)](https://packagist.org/packages/al-falaq/locale)
 [![Total Downloads](https://img.shields.io/packagist/dt/al-falaq/locale.svg)](https://packagist.org/packages/al-falaq/locale)
 [![PHP Version](https://img.shields.io/packagist/php-v/al-falaq/locale.svg)](https://www.php.net/)
-[![License](https://img.shields.io/packagist/l/al-falaq/locale.svg)](LICENSE)
+[![License](https://img.shields.io/github/license/Al-Falaq/locale.svg)](LICENSE)
 
 Optional localization package for [al-falaq/al-falaq](https://github.com/Al-Falaq/al-falaq).
 
