@@ -1,5 +1,10 @@
 # al-falaq/locale
 
+[![CI](https://github.com/Al-Falaq/locale/actions/workflows/test.yml/badge.svg)](https://github.com/Al-Falaq/locale/actions/workflows/test.yml)
+[![Version](https://img.shields.io/badge/version-untagged-lightgrey.svg)](https://github.com/Al-Falaq/locale/tags)
+[![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-777BB4.svg)](https://www.php.net/)
+[![License](https://img.shields.io/github/license/Al-Falaq/locale.svg)](LICENSE)
+
 Optional localization package for [al-falaq/al-falaq](https://github.com/Al-Falaq/al-falaq).
 
 The core library computes in UTC and owns the presentation contracts (`LocaleId`
