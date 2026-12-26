@@ -1,9 +1,10 @@
 # al-falaq/locale
 
 [![CI](https://github.com/Al-Falaq/locale/actions/workflows/test.yml/badge.svg)](https://github.com/Al-Falaq/locale/actions/workflows/test.yml)
-[![Version](https://img.shields.io/badge/version-untagged-lightgrey.svg)](https://github.com/Al-Falaq/locale/tags)
-[![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-777BB4.svg)](https://www.php.net/)
-[![License](https://img.shields.io/github/license/Al-Falaq/locale.svg)](LICENSE)
+[![Latest Version](https://img.shields.io/packagist/v/al-falaq/locale.svg)](https://packagist.org/packages/al-falaq/locale)
+[![Total Downloads](https://img.shields.io/packagist/dt/al-falaq/locale.svg)](https://packagist.org/packages/al-falaq/locale)
+[![PHP Version](https://img.shields.io/packagist/php-v/al-falaq/locale.svg)](https://www.php.net/)
+[![License](https://img.shields.io/packagist/l/al-falaq/locale.svg)](LICENSE)
 
 Optional localization package for [al-falaq/al-falaq](https://github.com/Al-Falaq/al-falaq).
 
