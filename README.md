@@ -20,9 +20,9 @@ answer, an ISO date, an enum key, a unit or a machine status.
 composer require al-falaq/locale
 ```
 
-Requires PHP 8.2+ and `al-falaq/al-falaq` on the `0.6.0` line. Until that tag is
-published, the constraint also accepts core `dev-main`, where the contracts
-landed. The package declares its own SemVer and the core range it supports.
+Requires PHP 8.2+ and `al-falaq/al-falaq` on the `^0.8.0` line. The constraint
+also accepts core `dev-main` for development. The package declares its own
+SemVer and the core range it supports.
 
 `ext-intl` is optional: `FallbackLabelFormatter` works without it.
 
